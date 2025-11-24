@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Tebak Angka Anezz</title>
+
+<style>
+  body {
+    margin:0;
+    background:#0a0012;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    padding-top:40px;
+  }
+
+  h1 {
+    color:#b366ff;
+    text-shadow:0 0 10px #b366ff;
+    font-weight:bold;
+  }
+
+  p {
+    font-size:18px;
+    color:#d8b3ff;
+  }
+
+  input, button {
+    padding:12px 15px;
+    margin:12px auto;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    display:block;
+  }
+
+  input {
+    width:80%;
+    max-width:250px;
+    background:#1a0033;
+    color:white;
+    box-shadow:0 0 10px #7a00ff;
+    text-align:center;
+  }
+
+  button {
+    background:#5e00a3;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 12px #9a4dff;
+    width:220px;
+    font-weight:bold;
+  }
+
+  button:hover {
+    background:#7d1fff;
+  }
+
+  #message {
+    margin-top:20px;
+    font-size:22px;
+    color:#b366ff;
+    text-shadow:0 0 8px #b366ff;
+    font-weight:bold;
+  }
+</style>
+</head>
+
+<body>
+
+  <h1>Game Tebak Angka</h1>
+  <p>Tebak angka antara <b>1 - 10</b></p>
+
+  <input type="number" id="guess" min="1" max="10" placeholder="Masukkan Angka">
+
+  <button onclick="checkGuess()">Tebak</button>
+  <button onclick="resetGame()">Reset</button>
+
+  <div id="message"></div>
+
+<script>
+  let randomNumber = Math.floor(Math.random() * 10) + 1;
+
+  function checkGuess() {
+    const guess = document.getElementById("guess").value;
+    const message = document.getElementById("message");
+
+    if (!guess) {
+      message.textContent = "Masukkan angka dulu ya ❤️";
+      return;
+    }
+
+    if (guess == randomNumber) {
+      message.textContent = "Selamat! Tebakan kamu benar 🎉";
+    } else {
+      message.textContent = "Salah! Angka yang benar: " + randomNumber;
+    }
+  }
+
+  function resetGame() {
+    randomNumber = Math.floor(Math.random() * 10) + 1;
+    document.getElementById("guess").value = "";
+    document.getElementById("message").textContent = "Game di-reset! Tebak lagi ";
+  }
+</script>
+
+</body>
+</html>
